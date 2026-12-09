@@ -128,6 +128,7 @@ export DNS3L_USER=${DNS3L_USER:-certbot}
 export DNS3L_USERNAME=${DNS3L_USERNAME:-CertBOT}
 export DNS3L_USERMAIL=${DNS3L_USERMAIL:-"certbot@example.com"}
 export DNS3L_USER_UUID=`uuidgen -r`
+export DNS3L_USER_GROUPS=${DNS3L_USER_GROUPS:-"read,write,example.com."}
 
 P=$(random_token)
 export DNS3L_PASS=${DNS3L_PASS:-$P}
