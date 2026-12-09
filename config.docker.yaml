@@ -48,7 +48,7 @@ oauth2:
   alwaysShowLoginScreen: false
   # Note: Prod SHOULD NOT provide mock and local
   # passwordConnector: # local or ldap or mock
-  passwordConnector: {{if eq .Env.ldap "true"}}{{.Env.LDAP_CONNECTOR_ID}}{{else}}mock-passwd{{end}}
+  passwordConnector: {{if eq .Env.ldap "true"}}{{.Env.LDAP_CONNECTOR_ID}}{{else}}local{{end}}
 
 staticClients:
 - id: dns3l-app
@@ -95,21 +95,11 @@ staticPasswords:
   userID: {{.Env.DNS3L_USER_UUID}}
   # echo "foobar" | htpasswd -n -B -C 10 -i certbot
   hash: {{.Env.DNS3L_PASS_HASH}}
+  groups: [{{.Env.DNS3L_USER_GROUPS}}]
 {{- end}}
 
 connectors:
 {{- if and (eq .Env.production "true") (eq .Env.ldap "false")}}
-- type: mockPassword
-  id: mock-passwd
-  name: "Dex Mock..."
-  config:
-    username: {{.Env.DNS3L_USER}}
-    password: {{.Env.DNS3L_PASS}}
-{{- end}}
-{{- if eq .Env.production "false"}}
-- type: mockCallback
-  id: mock-noauth
-  name: "Dex Mock"
 - type: mockPassword
   id: mock-passwd
   name: "Dex Mock..."

@@ -20,6 +20,7 @@
 | DNS3L_USER | local account(s) UID | `certbot` |
 | DNS3L_USERNAME | local account username | `CertBOT` |
 | DNS3L_USERMAIL | local account e-mail | `certbot@example.com` |
+| DNS3L_USER_GROUPS | local account groups (comma separated list) | `read,write,example.com.` |
 | DNS3L_PASS | local account(s) password | random |
 | DNS3L_CLI_SECRET | CLI shared secret | random |
 | LDAP_CONNECTOR_NAME | UI display name | `LDAP` |

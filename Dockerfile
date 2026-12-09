@@ -1,4 +1,4 @@
-FROM dexidp/dex:v2.44.0-alpine@sha256:5d0656fce7d453c0e3b2706abf40c0d0ce5b371fb0b73b3cf714d05f35fa5f86
+FROM dexidp/dex:v2.46.1-alpine@sha256:65b72ca0f4b0bf6d4ada84ec21da8851782563404ac7b8f926923d27ceced9ab
 
 LABEL org.opencontainers.image.title="dns3l auth"
 LABEL org.opencontainers.image.description="An OIDC provider for DNS3L"
@@ -22,15 +22,12 @@ ENV DEXPATH="/home/dex"
 ENV DEX_FRONTEND_DIR="/srv/dex/web"
 ENV DEX="/srv/dex"
 
-ARG DEXUID=10042
-ARG DEXGID=10042
-
 USER root
 RUN apk --update upgrade && \
     apk add --no-cache tini bash coreutils tzdata openssl ca-certificates curl busybox-extras \
         apache2-utils uuidgen && \
-    addgroup -g ${DEXGID} dex && \
-    adduser -D -u ${DEXUID} -G dex dex && \
+    # dex brings its own user, so we only need to create the home directory
+    mkdir -p ${DEXPATH} && \
     chmod g-s ${DEXPATH} && \
     chown dex:dex ${DEXPATH} && \
     rm -rf /var/cache/apk/*
